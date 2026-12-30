@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Star Battles • Khepri Ridge</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="wings" viewBox="0 0 60 48">
+          <path
+            fill="currentColor"
+            d="M30 0 42 30 30 23 18 30ZM0 11l17 9-3 8-9-7zm60 0L43 20l3 8 9-7zM6 26l10 5 14-5 14 5 10-5-6 11-18 10-18-10zm16 8 8 6 8-6-8-3z"
+            fill-rule="evenodd"
+          />
+        </symbol>
+        <symbol id="crown" viewBox="0 0 60 48">
+          <path
+            fill="currentColor"
+            d="M2 4l16 10L30 0l12 14L58 4l-9 28-19 15-19-15zm12 13 4 12 12 10 12-10 4-12-9 9-7-15-7 15z"
+            fill-rule="evenodd"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="lobby" hidden>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 54 42">
+            <path fill="#ffb54d" d="M2 33 24 4h12L14 33zm17 0 21-28 11 28H39l-3-10-7 10z" />
+            <path fill="white" d="M0 39h49l4-4H4z" /></svg
+          >STAR BATTLES
+        </div>
+        <div class="mission"><i></i>KHEPRI RIDGE <span>/</span> CONQUEST</div>
+        <nav>
+          <button id="guide">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 5h20v14H2zM5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8" /></svg
+            >Controls</button
+          ><button id="sound" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l6-5v16l-6-5H3z" />
+              <path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            </svg></button
+          ><button id="full" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="brief">
+        <button id="team" title="Switch factions">
+          <svg><use id="crest" href="#wings" /></svg><span id="faction">REBELLION</span
+          ><svg viewBox="0 0 24 24">
+            <path d="M2 8h18l-5-5m7 13H4l5 5" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <h1 id="name"></h1>
+        <p id="desc"></p>
+        <div class="ability"><kbd> LMB </kbd><span id="primary"></span></div>
+        <div class="ability"><kbd>Q</kbd><span id="special"></span></div>
+        <div class="ability"><kbd>F</kbd>Orbital strike</div>
+      </section>
+      <footer>
+        <div class="eyebrow">SELECT UNIT <b></b><span id="unitNo">04 / 05</span></div>
+        <div id="lineup">
+          <div id="cards"></div>
+          <button id="deploy">
+            DEPLOY
+            <svg viewBox="0 0 28 26">
+              <path d="m2 2 10 11L2 24M14 2l10 11-10 11" stroke="currentColor" stroke-width="4" fill="none" />
+            </svg>
+          </button>
+        </div>
+        <div class="foot">
+          <span>Capture and hold the three relays. First to 300 wins.</span
+          ><span><kbd>Enter</kbd> Deploy</span>
+        </div>
+      </footer>
+    </div>
+    <div id="battle" hidden>
+      <canvas id="hud"></canvas>
+      <div id="tip"></div>
+    </div>
+    <div id="veil">
+      <div id="loading">
+        <strong>STAR BATTLES</strong>
+        <div id="status">Loading Khepri Ridge…</div>
+      </div>
+      <section id="dialog" hidden>
+        <div class="eyebrow" id="subtitle">STAR BATTLES</div>
+        <h2 id="heading">Controls</h2>
+        <div id="summary"></div>
+        <div id="manual">
+          <p>
+            Stay inside a relay’s circle to take it. Bring allies to outnumber defenders. Each held relay
+            earns a point per second. Reach 300 to win.
+          </p>
+          <div id="keys">
+            <span>Move</span><b>W A S D</b><span>Aim / fire</span><b>Mouse / Left click</b> <span>Zoom</span
+            ><b>Right click</b><span>Run / boost</span><b>Shift</b> <span>Unit ability</span><b>Q</b
+            ><span>Orbital strike</span><b>F</b> <span>Switch view</span><b>V</b><span>Jump on foot</span
+            ><b>Space</b> <span>Pause</span><b>Esc / P</b><span>Sound</span><b>M</b>
+          </div>
+          <p>
+            Arrow keys also aim and R fires. Let the weapon cool between bursts. Aim at a target or the ground
+            to call a strike. Fall back for repairs after six seconds out of fire.
+          </p>
+        </div>
+        <div id="actions"><button id="resume"></button><button id="hangar">Change unit</button></div>
+      </section>
+    </div>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
